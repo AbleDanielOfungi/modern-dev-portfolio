@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developer Portfolio - Modern UI</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Import Inter Font */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        
+        /* Define custom Tailwind configuration */
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-bg': '#111827', /* Deep Navy/Gray */
+                        'accent': '#6366f1',  /* Indigo 500 */
+                        'accent-light': '#818cf8', /* Indigo 400 */
+                        'neon': '#3b82f6', /* Blue Accent */
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+
+        /* --- Custom CSS for Animations and Shadows --- */
+        body {
+            background-color: #111827;
+            color: #d1d5db; /* Light gray text */
+        }
+
+        /* Hero Text Fade-In */
+        .hero-text-fade {
+            animation: fadeIn 1.5s ease-out forwards;
+            opacity: 0;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Neon Glow Shadow for CTA button */
+        .cta-button {
+            transition: all 0.3s ease;
+            box-shadow: 0 0 0 0 rgba(99, 102, 241, 0);
+        }
+        .cta-button:hover {
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.6);
+            transform: translateY(-2px);
+        }
+
+        /* Project Card Hover Effect */
+        .project-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: #1f2937; /* Slightly lighter dark background */
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 15px #6366f1; /* Deep shadow + neon glow */
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Sticky Header Navigation -->
+    <header id="header" class="sticky top-0 z-50 bg-dark-bg/95 backdrop-blur-sm shadow-lg border-b border-gray-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <!-- Logo/Name -->
+            <a href="#hero" class="text-2xl font-bold tracking-wider text-accent-light">DEV / <span class="text-gray-200">PORTFOLIO</span></a>
+            
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex space-x-8 font-medium">
+                <a href="#skills" class="hover:text-neon transition duration-200">Skills</a>
+                <a href="#projects" class="hover:text-neon transition duration-200">Projects</a>
+                <a href="#contact" class="hover:text-neon transition duration-200">Contact</a>
+            </nav>
+
+            <!-- Mobile Menu Button (Optional, not implemented for single file focus, but good UX practice) -->
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- 1. HERO SECTION -->
+        <section id="hero" class="min-h-screen flex items-center pt-24 pb-16">
+            <div class="max-w-4xl mx-auto text-center">
+                <p class="text-xl text-accent font-semibold hero-text-fade" style="animation-delay: 0.2s;">
+                    Hi, my name is
+                </p>
+                <h1 class="text-5xl sm:text-7xl font-extrabold text-gray-50 hero-text-fade" style="animation-delay: 0.5s;">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent to-neon">Alex Johnson.</span>
+                </h1>
+                <h2 class="text-3xl sm:text-5xl font-extrabold text-gray-400 mt-4 hero-text-fade" style="animation-delay: 0.8s;">
+                    I build modern, performance-focused web solutions.
+                </h2>
+                <p class="text-lg text-gray-500 mt-6 max-w-2xl mx-auto hero-text-fade" style="animation-delay: 1.1s;">
+                    A full-stack developer specializing in modern JavaScript frameworks and scalable architecture. Let's create something fast and beautiful.
+                </p>
+                <div class="mt-10 hero-text-fade" style="animation-delay: 1.4s;">
+                    <a href="#projects" class="inline-block px-8 py-3 bg-accent text-white font-bold rounded-full cta-button">
+                        View My Work &rarr;
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SKILLS SECTION -->
+        <section id="skills" class="py-20 border-t border-gray-800/50">
+            <h2 class="text-3xl font-bold text-gray-50 mb-10 text-center">My Technology Stack</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <!-- Skill Card 1: Frontend -->
+                <div class="p-6 rounded-xl border border-gray-700 hover:border-accent transition duration-300">
+                    <div class="text-3xl text-neon font-semibold mb-3">Frontend</div>
+                    <p class="text-gray-400 mb-4">Crafting pixel-perfect, responsive user interfaces.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-gray-700 text-sm px-3 py-1 rounded-full text-white">React / Hooks</span>
+                        <span class="bg-gray-700 text-sm px-3 py-1 rounded-full text-white">Vue.js</span>
+                        <span class="bg-gray-700 text-sm px-3 py-1 rounded-full text-white">Tailwind CSS</span>
+                        <span class="bg-gray-700 text-sm px-3 py-1 rounded-full text-white">SvelteKit</span>
+                    </div>
+                </div>
+
+                <!-- Skill Card 2: Backend -->
+                <div class="p-6 rounded-xl border border-gray-700 hover:border-accent transition duration-300">
+                    <div class="text-3xl text-neon font-semibold mb-3">Backend</div>
+                    <p class="text-gray-400 mb-4">Building robust, scalable, and secure APIs.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-gray-700 text-sm px-3 py-1 rounded-full text-white">Node.js / Express</span>
+                        <span class="bg-gray-700 text-sm px-3 py-1 rounded-full text-white">Python / Django</span>
+                        <span class="bg-gray-700 text-sm px-3 py-1 rounded-full text-white">GoLang</span>
+                    </div>
+                </div>
+
+                <!-- Skill Card 3: Database & Cloud -->
+                <div class="p-6 rounded-xl border border-gray-700 hover:border-accent transition duration-300">
+                    <div class="text-3xl text-neon font-semibold mb-3">Data / Cloud</div>
+                    <p class="text-gray-400 mb-4">Managing data and deploying applications reliably.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-gray-700 text-sm px-3 py-1 rounded-full text-white">PostgreSQL / MongoDB</span>
+                        <span class="bg-gray-700 text-sm px-3 py-1 rounded-full text-white">Firebase / Firestore</span>
+                        <span class="bg-gray-700 text-sm px-3 py-1 rounded-full text-white">AWS / Docker</span>
+                    </div>
+                </div>
+
+                <!-- Skill Card 4: Tools & Practices -->
+                <div class="p-6 rounded-xl border border-gray-700 hover:border-accent transition duration-300">
+                    <div class="text-3xl text-neon font-semibold mb-3">Tools & DevOps</div>
+                    <p class="text-gray-400 mb-4">Ensuring code quality and streamlined delivery.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-gray-700 text-sm px-3 py-1 rounded-full text-white">Git / GitHub Actions</span>
+                        <span class="bg-gray-700 text-sm px-3 py-1 rounded-full text-white">TypeScript</span>
+                        <span class="bg-gray-700 text-sm px-3 py-1 rounded-full text-white">CI/CD</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PROJECTS SECTION -->
+        <section id="projects" class="py-20 border-t border-gray-800/50">
+            <h2 class="text-3xl font-bold text-gray-50 mb-10 text-center">Featured Projects</h2>
+            
+            <!-- Projects Grid: 1 column on mobile, 2 columns on medium, 3 columns on large -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Project Card 1: E-commerce Platform -->
+                <div class="project-card rounded-xl p-6">
+                    <h3 class="text-2xl font-bold text-accent-light mb-2">E-commerce API</h3>
+                    <p class="text-gray-400 mb-4 text-sm">A headless commerce backend built for high concurrency.</p>
+                    <div class="w-full h-32 bg-gray-700/50 rounded-lg flex items-center justify-center mb-4">
+                        <span class="text-gray-500">Project Thumbnail Placeholder</span>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-green-900/50 text-green-300">Node.js</span>
+                        <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-blue-900/50 text-blue-300">PostgreSQL</span>
+                        <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-purple-900/50 text-purple-300">Docker</span>
+                    </div>
+                    <a href="#" class="text-sm font-semibold text-accent hover:text-white transition duration-200 block mt-3">View Code &rarr;</a>
+                </div>
+
+                <!-- Project Card 2: Real-time Chat App -->
+                <div class="project-card rounded-xl p-6">
+                    <h3 class="text-2xl font-bold text-accent-light mb-2">Real-time Chat App</h3>
+                    <p class="text-gray-400 mb-4 text-sm">A multi-user chat application with Firebase integration.</p>
+                    <div class="w-full h-32 bg-gray-700/50 rounded-lg flex items-center justify-center mb-4">
+                        <span class="text-gray-500">Project Thumbnail Placeholder</span>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-cyan-900/50 text-cyan-300">React</span>
+                        <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-orange-900/50 text-orange-300">Firestore</span>
+                        <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-pink-900/50 text-pink-300">Tailwind</span>
+                    </div>
+                    <a href="#" class="text-sm font-semibold text-accent hover:text-white transition duration-200 block mt-3">View Live Demo &rarr;</a>
+                </div>
+
+                <!-- Project Card 3: Data Visualization -->
+                <div class="project-card rounded-xl p-6">
+                    <h3 class="text-2xl font-bold text-accent-light mb-2">Data Viz Dashboard</h3>
+                    <p class="text-gray-400 mb-4 text-sm">Interactive dashboard using D3.js to display large datasets.</p>
+                    <div class="w-full h-32 bg-gray-700/50 rounded-lg flex items-center justify-center mb-4">
+                        <span class="text-gray-500">Project Thumbnail Placeholder</span>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-red-900/50 text-red-300">D3.js</span>
+                        <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-yellow-900/50 text-yellow-300">Python</span>
+                        <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-sky-900/50 text-sky-300">HTML/CSS</span>
+                    </div>
+                    <a href="#" class="text-sm font-semibold text-accent hover:text-white transition duration-200 block mt-3">Read Case Study &rarr;</a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 4. CONTACT SECTION -->
+        <section id="contact" class="py-20 border-t border-gray-800/50">
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="text-3xl font-bold text-gray-50 mb-4">Get In Touch</h2>
+                <p class="text-lg text-gray-400 mb-8">
+                    I'm currently open to new opportunities and collaboration. Feel free to send an email—I'll respond quickly!
+                </p>
+
+                <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-4">
+                    <!-- Email Copy Button -->
+                    <button id="copy-email-btn" data-email="alex.johnson.dev@email.com"
+                            class="px-8 py-3 bg-accent text-white font-bold rounded-full cta-button flex items-center justify-center">
+                        <span id="copy-text">Copy Email to Clipboard</span>
+                        <!-- Icon Placeholder (e.g., mail icon) -->
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" viewBox="0 0 20 20" fill="currentColor">
+                            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                        </svg>
+                    </button>
+                    
+                    <!-- GitHub Link -->
+                    <a href="#" target="_blank" class="px-8 py-3 bg-gray-700 text-gray-200 font-bold rounded-full cta-button hover:bg-gray-600 transition duration-200 flex items-center justify-center">
+                        View GitHub
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-16 py-8 border-t border-gray-800/50 text-center text-gray-500 text-sm">
+        &copy; 2025 Alex Johnson. Built with Tailwind CSS and lots of coffee.
+    </footer>
+
+    <script>
+        // Simple JavaScript for the Copy-to-Clipboard functionality
+        document.getElementById('copy-email-btn').addEventListener('click', function() {
+            const email = this.getAttribute('data-email');
+            const copyTextElement = document.getElementById('copy-text');
+            
+            // Use execCommand('copy') as per guidelines
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            
+            // Provide visual feedback
+            const originalText = copyTextElement.textContent;
+            copyTextElement.textContent = 'Email Copied!';
+            
+            // Revert text after 2 seconds
+            setTimeout(() => {
+                copyTextElement.textContent = originalText;
+            }, 2000);
+        });
+
+        // Simple Intersection Observer to trigger fade-in animations on scroll for future scalability
+        // Note: For this static example, we rely on the CSS animation for the hero section.
+        // For a more complete app, this would be used for sections 2, 3, and 4.
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fadeIn');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        // Add a class for future animations
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-opacity', 'duration-1000', 'ease-out');
+            section.style.opacity = '1'; // Placeholder for simple initial view
+        });
+
+    </script>
+</body>
+</html>
